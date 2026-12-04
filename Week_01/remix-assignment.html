@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 01 · Remix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #16181d; --muted: #5d6470; --faint: #8a909b;
+    --line: #d2d6dc; --line-strong: #9fa6b2; --link: #e42a1d; --brand: #e42a1d;
+    --a: #ffbb00; --code-bg: #f4f5f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111316; --fg: #eceef1; --muted: #a4abb6; --faint: #7c8390;
+      --line: #2a2e35; --line-strong: #3a3f48; --link: #ff6b5f; --brand: #ff4b3e; --code-bg: #1a1d22;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.55 Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  main { max-width: 880px; margin: 0 auto; padding: 40px 16px 72px; }
+  p { margin: 0 0 8px; }
+  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 10px; }
+  .eyebrow span { border-left: 4px solid var(--a); padding-left: 8px; }
+  h1 { font-size: clamp(36px, 7vw, 56px); line-height: 1; letter-spacing: -0.04em; font-weight: 700; margin: 0 0 10px; }
+  .lede { font-size: 18px; color: var(--muted); margin: 0 0 18px; max-width: 58ch; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); padding: 10px 0; margin-bottom: 8px; }
+  .facts b { color: var(--fg); font-weight: 600; }
+  h2 { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); margin: 34px 0 10px; }
+  h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 4px; }
+  .muted { color: var(--muted); }
+
+  .formula { display: grid; grid-template-columns: repeat(5, auto) 1fr; align-items: baseline; gap: 4px 18px; border-top: 1px solid var(--line-strong); padding-top: 14px; }
+  .formula .n { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+  .formula .n small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--faint); margin-top: 4px; }
+  .formula .op { font-size: 28px; color: var(--faint); }
+  .formula p { grid-column: 1 / -1; color: var(--muted); margin-top: 10px; max-width: 64ch; }
+
+  .rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+  .rules div { border-left: 4px solid var(--a); padding: 2px 0 2px 10px; }
+  .rules p { color: var(--muted); font-size: 13.5px; margin: 0; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; border-top: 1px solid var(--line-strong); padding-top: 12px; }
+  ul.plain { margin: 0; padding-left: 18px; }
+  ul.plain li { margin-bottom: 4px; }
+  pre { margin: 0; background: var(--code-bg); border-radius: 8px; padding: 14px 16px; overflow-x: auto;
+    font: 12.5px/1.55 "JetBrains Mono", ui-monospace, Menlo, monospace; }
+  code { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: .88em; }
+  pre .c { color: var(--faint); }
+
+  .timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  .timeline li { display: grid; grid-template-columns: 120px 140px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .timeline .date { font-weight: 700; }
+  .timeline .what { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); padding-top: 2px; }
+
+  .check { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--line-strong); display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+  .check li { padding-left: 22px; position: relative; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 5px; width: 12px; height: 12px; border: 1.5px solid var(--line-strong); border-radius: 2px; }
+
+  .rubric { width: 100%; border-collapse: collapse; border-top: 1px solid var(--line-strong); }
+  .rubric th, .rubric td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+  .rubric th { width: 190px; font-size: 14px; }
+  .rubric td { color: var(--muted); }
+
+  .foot { margin-top: 30px; font-size: 12.5px; color: var(--faint); }
+
+  @media (max-width: 720px) {
+    .rules { grid-template-columns: 1fr 1fr; }
+    .cols, .check { grid-template-columns: 1fr; }
+    .timeline li { grid-template-columns: 90px 1fr; }
+    .timeline li > :last-child { grid-column: 2; }
+    .rubric th { width: 120px; }
+  }
+  @media print { a { color: inherit; } main { padding: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow"><span>Project 01</span> · Data as Material · Spring 2027</p>
+  <h1>Remix</h1>
+  <p class="lede">Take a text someone else wrote and give it 20 forms. The words never change. Only how they look, where they sit and how they move.</p>
+  <div class="facts">
+    <span><b>Weeks</b> 1–3</span>
+    <span><b>Weight</b> 15% of your grade</span>
+    <span><b>Assigned</b> Mon 01/25</span>
+    <span><b>Final</b> Mon 02/08</span>
+    <span><b>Made with</b> HTML, CSS, JavaScript, GitHub Pages</span>
+  </div>
+
+  <h2>The brief</h2>
+  <div class="formula">
+    <span class="n">5<small>rules</small></span><span class="op">×</span>
+    <span class="n">4<small>variations</small></span>
+    <span class="op">=</span><span class="n">20<small>webpages</small></span>
+    <p>Find an existing poem or piece of text to typeset. Make 20 variations of it, each one a separate webpage. Change the form through composition, typography, hierarchy, scale and pacing. The content must stay intact in all 20: same words, same order.</p>
+  </div>
+
+  <h2>1 · Choose your text</h2>
+  <ul class="plain">
+    <li>Written by someone else, someone you don't know (not you, not a friend).</li>
+    <li>Short enough to fit easily on one printed page.</li>
+    <li>Pick two candidates on day one. Choose the one that gives you more to work with: repetition, line breaks, a strong rhythm, a word that could carry a whole page.</li>
+  </ul>
+
+  <h2>2 · Write five rules, then four variations of each</h2>
+  <p class="muted">A rule is one kind of change. Four variations are four very different ways of making that change. If your rule is scale, don't just make the text bigger four times: try one huge word, every line a different size, type that grows as you scroll, text that only fits if you zoom out.</p>
+  <div class="rules">
+    <div><h3>Scale</h3><p>Size as emphasis, size as distance, size that breaks the screen.</p></div>
+    <div><h3>Position</h3><p>Where each line or word sits: grid, scatter, edges, overlap.</p></div>
+    <div><h3>Pacing</h3><p>Breaks, spacing, repetition, one line per scroll.</p></div>
+    <div><h3>Hierarchy</h3><p>What gets read first, and what disappears.</p></div>
+    <div><h3>Typeface</h3><p>Weight, width, variable fonts, one family against another.</p></div>
+    <div><h3>Motion</h3><p>Words that move on their own or when you move.</p></div>
+    <div><h3>Interaction</h3><p>Mouse, scroll, click or resize changes the form.</p></div>
+    <div><h3>Metaphor</h3><p>The text set as a receipt, a ticket, a manual, a screen.</p></div>
+  </div>
+  <p class="muted" style="margin-top:10px">These are examples. Invent your own; the best rules come out of your text.</p>
+
+  <h2>3 · Build and publish</h2>
+  <div class="cols">
+    <div>
+      <ul class="plain">
+        <li>One folder with an <code>index.html</code> that links to all 20 pages.</li>
+        <li>Pages named <code>01.html</code> to <code>20.html</code>.</li>
+        <li>A shared <code>base.css</code> for the text; each page overrides it with its own rule.</li>
+        <li>Web fonts are welcome. Use images only if the rule needs them.</li>
+        <li>JavaScript and libraries are welcome too. Be ready to explain what you did and why.</li>
+        <li>Publish with GitHub Pages, so each variation has its own URL.</li>
+      </ul>
+    </div>
+<pre><span class="c">remix/
+  index.html    links to all 20
+  base.css      the shared text styles
+  01.html … 20.html
+  documentation.html</span>
+
+<span class="c">&lt;!-- 07.html · Rule 2: Scale, v3 --&gt;</span>
+&lt;link rel="stylesheet" href="base.css"&gt;
+&lt;style&gt;
+  .poem { font-size: 22vw; line-height: .8; }
+&lt;/style&gt;</pre>
+  </div>
+
+  <h2>Schedule</h2>
+  <ul class="timeline">
+    <li><span class="date">Mon 01/25</span><span class="what">Assigned</span><span>Choose your text, draft your five rules, start building. Lab: HTML, CSS and GitHub Pages setup.</span></li>
+    <li><span class="date">Mon 02/01</span><span class="what">All 20 live</span><span>All 20 variations published. Short crit in small groups, plus reading discussion.</span></li>
+    <li><span class="date">Mon 02/08</span><span class="what">Final</span><span>Revised variations, plus a documentation page.</span></li>
+  </ul>
+  <p class="muted" style="margin-top:8px">Track or Feed starts in Week 02, so the two projects overlap. Plan your time.</p>
+
+  <h2>The documentation page</h2>
+  <p class="muted">One more page in the same folder, linked from your <code>index.html</code>. Show the whole journey, not just the final pages.</p>
+  <ul class="plain">
+    <li><b>The text:</b> what it is, who wrote it, and why you chose it.</li>
+    <li><b>Your five rules:</b> each one in a sentence, with what you were testing.</li>
+    <li><b>Process:</b> sketches, failed variations, what changed after crit.</li>
+    <li><b>What you learned:</b> which change altered the meaning most, and what surprised you.</li>
+  </ul>
+
+  <h2>Hand in</h2>
+  <ul class="check">
+    <li>The live URL of your <code>index.html</code></li>
+    <li>The link to your GitHub repo</li>
+    <li>20 pages, <code>01.html</code>–<code>20.html</code>, all live</li>
+    <li>Five named rules, four variations each</li>
+    <li>The words intact on every page</li>
+    <li>A documentation page, linked from the index</li>
+  </ul>
+
+  <h2>How it's graded</h2>
+  <table class="rubric">
+    <tr><th>Concept &amp; Critique</th><td>Your rules come from thinking about the text and the readings, and you can explain them. Strong work builds a story across all 20.</td></tr>
+    <tr><th>Design</th><td>Every variation is intentional and answers the brief. Strong work shows care in how form and meaning relate.</td></tr>
+    <tr><th>Communication &amp; Documentation</th><td>The pages and the documentation page are clear, complete and well made.</td></tr>
+    <tr><th>Technical Execution</th><td>All 20 pages work and are published. Strong work tries something beyond the minimum without breaking legibility.</td></tr>
+  </table>
+  <p class="muted" style="margin-top:8px">Full rubric, with all four levels: <a href="https://reginaflores.github.io/Data_As_Material/">the syllabus</a>, "Assignment Rubric." Before crit, check the <a href="https://reginaflores.github.io/Data_As_Material/handouts/making-a-project.html">Making a Project</a> handout.</p>
+
+  <h2>Look and read</h2>
+  <ul class="plain">
+    <li><a href="https://reginaflores.github.io/Data_As_Material/handouts/inspiration.html#remix">Inspiration page, Remix section</a>: websites and artists that turn form into a rule.</li>
+    <li>Read for 02/01: Warde, "The Crystal Goblet"; Rock, "F*#k Content"; Parrish, <i>New Interfaces for Textual Expression</i> and "Programming Is Forgetting"; Ford, "What Is Code?" Links are in the <a href="https://github.com/reginaflores/Data_As_Material/blob/main/Week_01/README.md">Week 01 README</a>.</li>
+  </ul>
+
+  <p class="foot">PSAM 5170 Data as Material · Section A · Spring 2027 · Regina Flores Mir</p>
+</main>
+</body>
+</html>
