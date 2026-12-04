@@ -10,18 +10,13 @@ Professor: Regina Flores Mir · regina.flores@newschool.edu · Office hours by a
 
 **Making a Project (one-page handout):** https://reginaflores.github.io/Data_As_Material/handouts/making-a-project.html
 
+**Inspiration (running list, by project):** https://reginaflores.github.io/Data_As_Material/handouts/inspiration.html
+
 | | |
 | --- | --- |
 | Course | PSAM 5170 · Section A · CRN 8715 · 3 credits |
 | Meets | Mondays, 4:00–6:40 p.m. |
 | Location | 66 Fifth Avenue, room TBD (New York City, Greenwich Village campus) |
-| Format | Studio, in person |
-| Dates | January 25 – May 10, 2027 (catalog date range 1/20/2027 – 5/11/2027) |
-| Open to | All university graduate degree students. Some seats reserved for Data Visualization and MFA DT students. |
-| Prerequisites | None |
-| Max enrollment | 15 |
-| Add/drop deadline | Tuesday, February 2, 2027 |
-| Online withdrawal deadline | Wednesday, April 14, 2027 |
 
 ## Projects
 
