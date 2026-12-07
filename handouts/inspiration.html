@@ -62,6 +62,18 @@
   .sites.later li > span { grid-column: 1; grid-row: 2; }
   .sites.later li > .embed { grid-column: 2; grid-row: 1 / span 2; }
 
+  /* Live site previews: each linked website runs inside its card, shrunk down */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 14px; }
+  .tile { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg); }
+  .tile.live:hover { border-color: var(--line-strong); }
+  .frame { position: relative; width: 100%; aspect-ratio: 16/10; overflow: hidden; background: var(--line); }
+  .frame iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .frame > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .frame .cover { position: absolute; inset: 0; }
+  .t-body { padding: 8px 10px 10px; display: grid; gap: 2px; }
+  .t-body a, .t-body .nolink { font-weight: 600; word-break: break-all; }
+  .t-body span { color: var(--muted); font-size: 13px; }
+
   .jump { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; font-weight: 600; margin: 0 0 8px; }
   .jump a { text-decoration: none; }
   .project { margin-top: 44px; }
@@ -94,124 +106,119 @@
 <main>
   <p class="eyebrow">Data as Material · PSAM 5170 · Spring 2027</p>
   <h1>Inspiration</h1>
-  <p class="lede">A running collection of work worth looking at, grouped by project. Most of it comes from Instagram, so press play: the videos are the point.</p>
+  <p class="lede">A running collection of inspiration work, grouped by project for Data as Material.</p>
   <nav class="jump"><a href="#remix">01 Remix</a> <a href="#track">02 Track or Feed</a> <a href="#phys">03 Physical Data</a> <a href="#arch">04 Living Archive</a> <a href="#exp">05 Data Experience</a></nav>
-
-  <h2>How to use this page</h2>
-  <div class="how">
-    <div><h3>Open the work, not just the video</h3><p>Click through to the sites and artists. Scroll, resize the window, notice what happens when you move.</p></div>
-    <div><h3>Name the rule</h3><p>For each piece you like, write one sentence: "the form changes by ___." Scale, position, pacing, material, metaphor, interaction.</p></div>
-    <div><h3>Steal the rule, not the look</h3><p>Apply that rule to your own text or data. A rule you can vary four ways is a good rule.</p></div>
-  </div>
 
   <section class="project remix" id="remix">
   <div class="proj-head"><span class="num">01</span><h2>Remix</h2><span class="count">10 posts</span></div>
   <p class="proj-desc">A text you didn't write, given 20 forms. Each of these makes a choice about form you can turn into one of your five rules.</p>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DeZLTwLoss7/embed/" title="A website as an object" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
-    <p class="kicker">How to use this page</h2>
-  <div class="how">
-    <div><h3>Open the sites, not just the videos</h3><p>Click through, scroll, resize the window. Notice what happens when you move.</p></div>
-    <div><h3>Name the rule</h3><p>For each site you like, write one sentence: "the form changes by ___." Scale, position, pacing, material, metaphor, interaction.</p></div>
-    <div><h3>Steal the rule, not the look</h3><p>Apply that rule to your text, with words that must stay intact. A rule you can vary four ways is a good rule.</p></div>
-  </div>
-
-  <h2>01 · Portfolios that feel physical</p>
-    <div class="reel-head"><h3>A website as an object</h3><span class="src">Julia (@design4me__) · <a href="https://www.instagram.com/reel/DeZLTwLoss7/">Instagram reel</a> · Oct 2026</span></div>
+    <p class="kicker">01 · Portfolios that feel physical</p>
+    <div class="reel-head"><h3>A website as an object</h3><span class="src">Julia (@design4me__) · <a href="https://www.instagram.com/reel/DeZLTwLoss7/" target="_blank" rel="noopener">Instagram reel</a> · Oct 2026</span></div>
     <p>A list of portfolio sites that borrow from things you can hold: a pinboard, a stack of TVs, an old desktop, a printed book. The metaphor decides the layout, the navigation and the pacing.</p>
-    <ul class="sites">
-      <li><div><a href="https://studiomonstro.com">studiomonstro.com</a><div class="rule">Collage</div></div><span>The homepage is a wall of pinned print work, cut-out photos and stickers.</span></li>
-      <li><div><a href="https://madebyanalogue.co.uk">madebyanalogue.co.uk</a><div class="rule">Objects</div></div><span>A brand and motion studio whose work sits in the page as shiny 3D objects.</span></li>
-      <li><div><a href="https://a24.raviklaassens.com">a24.raviklaassens.com</a><div class="rule">Framing</div></div><span>Ravi Klaassens' non-commercial A24 concept: film stills cropped into circles.</span></li>
-      <li><div><a href="https://pesselev-collective.com">pesselev-collective.com</a><div class="rule">Metaphor</div></div><span>A stack of vintage TVs is the menu; a wall phone says "pick up!"</span></li>
-      <li><div><a href="https://scumner.world">scumner.world</a><div class="rule">Metaphor</div></div><span>The portfolio is a fake computer desktop, with a login screen and pop-up windows.</span></li>
-      <li><div><a href="https://harmozalea.com">harmozalea.com</a><div class="rule">Pacing</div></div><span>A photographer's site laid out as a book: a table of contents, then page spreads.</span></li>
-    </ul>
+    <div class="tiles">
+      <div class="tile live"><div class="frame"><img src="img/sites-share/studiomonstro.jpg" alt="" loading="lazy"><a class="cover" href="https://studiomonstro.com" target="_blank" rel="noopener" aria-label="Open studiomonstro.com"></a></div><div class="t-body"><div class="rule">Collage</div><a href="https://studiomonstro.com" target="_blank" rel="noopener">studiomonstro.com</a><span>The homepage is a wall of pinned print work, cut-out photos and stickers.</span></div></div>
+      <div class="tile live"><div class="frame"><iframe src="https://madebyanalogue.co.uk" title="madebyanalogue.co.uk, live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><a class="cover" href="https://madebyanalogue.co.uk" target="_blank" rel="noopener" aria-label="Open madebyanalogue.co.uk"></a></div><div class="t-body"><div class="rule">Objects</div><a href="https://madebyanalogue.co.uk" target="_blank" rel="noopener">madebyanalogue.co.uk</a><span>A brand and motion studio whose work sits in the page as shiny 3D objects.</span></div></div>
+      <div class="tile live"><div class="frame"><iframe src="https://a24.raviklaassens.com" title="a24.raviklaassens.com, live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><a class="cover" href="https://a24.raviklaassens.com" target="_blank" rel="noopener" aria-label="Open a24.raviklaassens.com"></a></div><div class="t-body"><div class="rule">Framing</div><a href="https://a24.raviklaassens.com" target="_blank" rel="noopener">a24.raviklaassens.com</a><span>Ravi Klaassens' non-commercial A24 concept: film stills cropped into circles.</span></div></div>
+      <div class="tile live"><div class="frame"><iframe src="https://pesselev-collective.com" title="pesselev-collective.com, live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><a class="cover" href="https://pesselev-collective.com" target="_blank" rel="noopener" aria-label="Open pesselev-collective.com"></a></div><div class="t-body"><div class="rule">Metaphor</div><a href="https://pesselev-collective.com" target="_blank" rel="noopener">pesselev-collective.com</a><span>A stack of vintage TVs is the menu; a wall phone says "pick up!"</span></div></div>
+      <div class="tile live"><div class="frame"><img src="img/sites-share/scumner.jpg" alt="" loading="lazy"><a class="cover" href="https://scumner.world" target="_blank" rel="noopener" aria-label="Open scumner.world"></a></div><div class="t-body"><div class="rule">Metaphor</div><a href="https://scumner.world" target="_blank" rel="noopener">scumner.world</a><span>The portfolio is a fake computer desktop, with a login screen and pop-up windows.</span></div></div>
+      <div class="tile live"><div class="frame"><iframe src="https://harmozalea.com" title="harmozalea.com, live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><a class="cover" href="https://harmozalea.com" target="_blank" rel="noopener" aria-label="Open harmozalea.com"></a></div><div class="t-body"><div class="rule">Pacing</div><a href="https://harmozalea.com" target="_blank" rel="noopener">harmozalea.com</a><span>A photographer's site laid out as a book: a table of contents, then page spreads.</span></div></div>
+    </div>
     <p class="note"><b>For Remix:</b> pick an object your text could live in (a receipt, a ticket, a TV guide, a manual) and let its rules set the typography. Four objects, four variations.</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DfzFIF3uvxO/embed/" title="Sites that kept him browsing" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">A web rabbit hole</p>
-    <div class="reel-head"><h3>Sites that kept him browsing</h3><span class="src">Andrii Bachynskyi (@bachynskyi_ui) · <a href="https://www.instagram.com/reel/DfzFIF3uvxO/">Instagram reel</a> · Nov 2026</span></div>
+    <div class="reel-head"><h3>Sites that kept him browsing</h3><span class="src">Andrii Bachynskyi (@bachynskyi_ui) · <a href="https://www.instagram.com/reel/DfzFIF3uvxO/" target="_blank" rel="noopener">Instagram reel</a> · Nov 2026</span></div>
     <p>Studio and campaign sites where the type and the 3D are the experience. Most of them treat the page as a space you move through instead of a column you read.</p>
-    <ul class="sites">
-      <li><div><a href="https://howtotalktowhitekidsaboutracism.com">howtotalktowhitekidsaboutracism.com</a><div class="rule">Sequence</div></div><span>Illustrated chapters on cards that bend around a 3D carousel.</span></li>
-      <li><div><a href="https://www.shopify.com/editions/winter2026">shopify.com/editions/winter2026</a><div class="rule">Position</div></div><span>The "Renaissance Edition": painted figures reach toward each other across the screen.</span></li>
-      <li><div><a href="https://twomuch.studio">twomuch.studio</a><div class="rule">Space</div></div><span>Toy-like 3D objects float in a white room around a small clock.</span></li>
-      <li><div><a href="https://labs.noomoagency.com">labs.noomoagency.com</a><div class="rule">Breaking</div></div><span>A 3D jellyfish swims through giant type that shatters into pieces.</span></li>
-      <li><div><a href="https://andrefont.com">andrefont.com</a><div class="rule">Scale</div></div><span>A name set so big and bubbly that it becomes the image.</span></li>
-      <li><div><a href="https://daikifujita.com">daikifujita.com</a><div class="rule">Layering</div></div><span>Glassy, refracting shapes drift over a huge headline.</span></li>
-      <li><div><span style="font-weight:600;color:var(--fg)">effefinnastudio.com</span><div class="rule">Character</div></div><span>A 3D figure stands on the page. The address is read off the video, so check the spelling before you share it.</span></li>
-    </ul>
+    <div class="tiles">
+      <div class="tile live"><div class="frame"><iframe src="https://howtotalktowhitekidsaboutracism.com" title="howtotalktowhitekidsaboutracism.com, live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><a class="cover" href="https://howtotalktowhitekidsaboutracism.com" target="_blank" rel="noopener" aria-label="Open howtotalktowhitekidsaboutracism.com"></a></div><div class="t-body"><div class="rule">Sequence</div><a href="https://howtotalktowhitekidsaboutracism.com" target="_blank" rel="noopener">howtotalktowhitekidsaboutracism.com</a><span>Illustrated chapters on cards that bend around a 3D carousel.</span></div></div>
+      <div class="tile live"><div class="frame"><iframe src="https://www.shopify.com/editions/winter2026" title="shopify.com/editions/winter2026, live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><a class="cover" href="https://www.shopify.com/editions/winter2026" target="_blank" rel="noopener" aria-label="Open shopify.com/editions/winter2026"></a></div><div class="t-body"><div class="rule">Position</div><a href="https://www.shopify.com/editions/winter2026" target="_blank" rel="noopener">shopify.com/editions/winter2026</a><span>The "Renaissance Edition": painted figures reach toward each other across the screen.</span></div></div>
+      <div class="tile live"><div class="frame"><iframe src="https://twomuch.studio" title="twomuch.studio, live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><a class="cover" href="https://twomuch.studio" target="_blank" rel="noopener" aria-label="Open twomuch.studio"></a></div><div class="t-body"><div class="rule">Space</div><a href="https://twomuch.studio" target="_blank" rel="noopener">twomuch.studio</a><span>Toy-like 3D objects float in a white room around a small clock.</span></div></div>
+      <div class="tile live"><div class="frame"><iframe src="https://labs.noomoagency.com" title="labs.noomoagency.com, live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><a class="cover" href="https://labs.noomoagency.com" target="_blank" rel="noopener" aria-label="Open labs.noomoagency.com"></a></div><div class="t-body"><div class="rule">Breaking</div><a href="https://labs.noomoagency.com" target="_blank" rel="noopener">labs.noomoagency.com</a><span>A 3D jellyfish swims through giant type that shatters into pieces.</span></div></div>
+      <div class="tile live"><div class="frame"><iframe src="https://andrefont.com" title="andrefont.com, live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><a class="cover" href="https://andrefont.com" target="_blank" rel="noopener" aria-label="Open andrefont.com"></a></div><div class="t-body"><div class="rule">Scale</div><a href="https://andrefont.com" target="_blank" rel="noopener">andrefont.com</a><span>A name set so big and bubbly that it becomes the image.</span></div></div>
+      <div class="tile live"><div class="frame"><iframe src="https://daikifujita.com" title="daikifujita.com, live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><a class="cover" href="https://daikifujita.com" target="_blank" rel="noopener" aria-label="Open daikifujita.com"></a></div><div class="t-body"><div class="rule">Layering</div><a href="https://daikifujita.com" target="_blank" rel="noopener">daikifujita.com</a><span>Glassy, refracting shapes drift over a huge headline.</span></div></div>
+      <div class="tile"><div class="t-body"><div class="rule">Character</div><b class="nolink">effefinnastudio.com</b><span>A 3D figure stands on the page. The address is read off the video, so check the spelling before you share it.</span></div></div>
+    </div>
     <p class="note"><b>For Remix:</b> try one variation where a single word is set at the scale of the whole screen, and one where the text breaks apart as you scroll. The words stay intact; only their arrangement moves.</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DfSKKSnRB1F/embed/" title="An illustrated, scroll-driven site" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Scroll as storytelling</p>
-    <div class="reel-head"><h3>An illustrated, scroll-driven site</h3><span class="src">Samana Studio (@samanastudios) · <a href="https://www.instagram.com/reel/DfSKKSnRB1F/">Instagram reel</a> · Nov 2026</span></div>
+    <div class="reel-head"><h3>An illustrated, scroll-driven site</h3><span class="src">Samana Studio (@samanastudios) · <a href="https://www.instagram.com/reel/DfSKKSnRB1F/" target="_blank" rel="noopener">Instagram reel</a> · Nov 2026</span></div>
     <p>A studio demo of an immersive site: hand-engraved illustrations in red, black, green and yellow change as you scroll, like turning the pages of a comic. Scrolling sets the pace, and each scroll step is a new frame. The reel is an ad for the studio, so watch it for the technique, not the sales pitch.</p>
     <p class="note"><b>For Remix:</b> pacing is one of your three warm-up rules. Make a variation where each scroll reveals one line, so the reader can't see the next line until they move.</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DfsLKvDjQEa/embed/" title="(Le temps retrouvé)" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">One text, set in motion</p>
-    <div class="reel-head"><h3>(Le temps retrouvé)</h3><span class="src">Ceci Erlich (@cecierlich) · <a href="https://www.instagram.com/p/DfsLKvDjQEa/">Instagram post</a> · Nov 2026</span></div>
+    <div class="reel-head"><h3>(Le temps retrouvé)</h3><span class="src">Ceci Erlich (@cecierlich) · <a href="https://www.instagram.com/p/DfsLKvDjQEa/" target="_blank" rel="noopener">Instagram post</a> · Nov 2026</span></div>
     <p>A passage from Proust's <i>Le Temps retrouvé</i> set as a column of moving type. Letters drift, overlap and drop out, so the words are always in the middle of breaking apart and coming back. The caption is only the title. Commenters compare it to a screensaver.</p>
     <p class="note"><b>For Remix:</b> this is the closest example to the brief, an existing text whose form changes while the words stay the same. Her rule is time: each moment of the animation is a different variation of the same page.</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DfMzNzKpfsb/embed/" title="Generative organic graphic systems" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Build your own design tool</p>
-    <div class="reel-head"><h3>Generative organic graphic systems</h3><span class="src">Rohan Newman (@rohannewman) · <a href="https://www.instagram.com/reel/DfMzNzKpfsb/">Instagram reel</a> · Nov 2026</span></div>
+    <div class="reel-head"><h3>Generative organic graphic systems</h3><span class="src">Rohan Newman (@rohannewman) · <a href="https://www.instagram.com/reel/DfMzNzKpfsb/" target="_blank" rel="noopener">Instagram reel</a> · Nov 2026</span></div>
     <p>Newman uses AI to code small tools that grow patterns the way coral, mould and cracks grow. One menu offers space colonisation, DLA, Physarum, reaction-diffusion, hyphae, drainage, differential growth and cracks. Posters come out of the tool, not out of a template. His point: you can make your own DIY design tools for things the usual software doesn't do. (The caption offers his working file if you comment "slime.")</p>
     <p class="note"><b>For Remix:</b> this is a rule turned into a tool. If your rule is "scale," write the code once and change one number to get four variations.</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DgFfPOBouUY/embed/" title="The curiosity cabinet" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">A home for your saved things</p>
-    <div class="reel-head"><h3>The curiosity cabinet</h3><span class="src">Julia (@design4me__) · <a href="https://www.instagram.com/reel/DgFfPOBouUY/">Instagram reel</a> · Dec 2026</span></div>
+    <div class="reel-head"><h3>The curiosity cabinet</h3><span class="src">Julia (@design4me__) · <a href="https://www.instagram.com/reel/DgFfPOBouUY/" target="_blank" rel="noopener">Instagram reel</a> · Dec 2026</span></div>
     <p>She saves design finds and forgets them, so she built a website for them: "found," a bright blue grid of objects with pages for an archive, oddities, experiments and "the drawer." She designed the homepage in Figma and connected the Figma agent to Google Drive to pull her saved files into the pages. Then she made one detail page and asked the agent to repeat that layout for every item in the collection.</p>
     <p class="note"><b>For Remix:</b> this is the same move as your project. One template, many items. Your 20 pages share a <code>base.css</code>; what changes from page to page is the rule, not the words.</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DchU_RIN_ji/embed/" title="&quot;Websites are dead&quot;" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">A provocation</p>
-    <div class="reel-head"><h3>"Websites are dead"</h3><span class="src">Kiser (@kiser_barnes) · <a href="https://www.instagram.com/reel/DchU_RIN_ji/">Instagram reel</a> · Aug 2026</span></div>
+    <div class="reel-head"><h3>"Websites are dead"</h3><span class="src">Kiser (@kiser_barnes) · <a href="https://www.instagram.com/reel/DchU_RIN_ji/" target="_blank" rel="noopener">Instagram reel</a> · Aug 2026</span></div>
     <p>Filmed at a design conference. He argues that the web is built on one behavior, the click, and that most designers are "decorating the corpse" while interaction moves elsewhere. He asks what comes after the website.</p>
     <p class="note"><b>For discussion:</b> if he's right, why make 20 webpages? Bring an answer to crit. Read it next to Warde's "Crystal Goblet" and Rock's "F*#k Content": is a webpage a glass, or the wine?</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DfS6GeJSUIj/embed/" title="A tour of web design inspiration" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Sites to open</p>
-    <div class="reel-head"><h3>A tour of web design inspiration</h3><span class="src">@ellydoesdesign · <a href="https://www.instagram.com/reel/DfS6GeJSUIj/">Instagram reel</a> · Nov 2026</span></div>
+    <div class="reel-head"><h3>A tour of web design inspiration</h3><span class="src">@ellydoesdesign · <a href="https://www.instagram.com/reel/DfS6GeJSUIj/" target="_blank" rel="noopener">Instagram reel</a> · Nov 2026</span></div>
     <p>A screen tour through the sites and galleries she bookmarks for inspiration: a launch page for Fig Mint, Chroma ("Systematize the Abstract"), heavy blobby black type, color-swatch grids, a plant-counting grid page, and galleries like Hello Monday. She sends the full list of links to anyone who comments WEB.</p>
     <p class="note"><b>For Remix:</b> Pick one site from the reel and name its rule. Is it type size, color, grid or motion that does the work? Try that rule on one of your 20 pages.</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/Dey67DaqZ4C/embed/" title="Building his own website with Claude" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Made with a model</p>
-    <div class="reel-head"><h3>Building his own website with Claude</h3><span class="src">Ben Kaluza (@benkaluza.os) · <a href="https://www.instagram.com/reel/Dey67DaqZ4C/">Instagram reel</a> · Oct 2026</span></div>
-    <p>Ben Kaluza walks through building his portfolio site, <a href="https://benkaluza.com">benkaluza.com</a>, with Claude: a full-bleed portrait over a faint topographic line drawing, his name set huge at the top left. Same artist as the match-cut reel under Living Archive.</p>
+    <div class="reel-head"><h3>Building his own website with Claude</h3><span class="src">Ben Kaluza (@benkaluza.os) · <a href="https://www.instagram.com/reel/Dey67DaqZ4C/" target="_blank" rel="noopener">Instagram reel</a> · Oct 2026</span></div>
+    <p>Ben Kaluza walks through building his portfolio site, <a href="https://benkaluza.com" target="_blank" rel="noopener">benkaluza.com</a>, with Claude: a full-bleed portrait over a faint topographic line drawing, his name set huge at the top left. Same artist as the match-cut reel under Living Archive.</p>
+    <div class="tiles"><div class="tile live"><div class="frame"><iframe src="https://benkaluza.com" title="benkaluza.com, live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><a class="cover" href="https://benkaluza.com" target="_blank" rel="noopener" aria-label="Open benkaluza.com"></a></div><div class="t-body"><a href="https://benkaluza.com" target="_blank" rel="noopener">benkaluza.com</a><span>Ben Kaluza's portfolio, built with Claude.</span></div></div></div>
     <p class="note"><b>For Remix:</b> You can build your pages with an AI model too, but the rules have to be yours. Write the rule first, then ask the model to apply it, and check every page against it.</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DgV9pKrqk7Q/embed/" title="Text you read with your body" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Type that moves</p>
-    <div class="reel-head"><h3>Text you read with your body</h3><span class="src">Ian (@44ian) and Moon Harvey (@moonharvey) at Spectra Studio · <a href="https://www.instagram.com/reel/DgV9pKrqk7Q/">Instagram reel</a></span></div>
+    <div class="reel-head"><h3>Text you read with your body</h3><span class="src">Qianqian Ye (@44ian) and Moon Harvey (@moonharvey) at Spectra Studio · <a href="https://www.instagram.com/reel/DgV9pKrqk7Q/" target="_blank" rel="noopener">Instagram reel</a></span></div>
     <p>A prototype of interactive text on a multi-touch wall. A poem ("Machines don't have desire. You do.") is set in colored blocks, and people push, drag and rearrange the lines with their hands; in another version it turns to white-on-black. Visuals coded in p5.js by @44ian; the touch-wall system built in TouchDesigner by @moonharvey.</p>
     <p class="note"><b>For Remix:</b> The words stay intact and only their color, position and grouping change, which is exactly the Remix brief. It's also made in p5.js, the tool you'll use. Try one of your 20 pages where the reader's cursor moves the lines.</p>
   </section>
   </section>
 
   <section class="project track" id="track">
-  <div class="proj-head"><span class="num">02</span><h2>Track or Feed</h2><span class="count">1 post</span></div>
+  <div class="proj-head"><span class="num">02</span><h2>Track or Feed</h2><span class="count">2 posts</span></div>
   <p class="proj-desc">Your own data or a live feed, drawn on paper first, then on screen.</p>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DggSGIdvoUL/embed/" title="Saved Index" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Week 03</p>
-    <div class="reel-head"><h3>Saved Index: your saves as a map</h3><span class="src">Andrea Cadioli (@theblondecadio) · <a href="https://www.instagram.com/reel/DggSGIdvoUL/">Instagram</a> · <a href="https://www.instagram.com/reel/DfXcapwggQz/">first reel</a></span></div>
+    <div class="reel-head"><h3>Saved Index: your saves as a map</h3><span class="src">Andrea Cadioli (@theblondecadio) · <a href="https://www.instagram.com/reel/DggSGIdvoUL/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.instagram.com/reel/DfXcapwggQz/" target="_blank" rel="noopener">first reel</a></span></div>
     <p>Dec 2026. An LA architect who teaches at SCI-Arc turned their own 7,000 Instagram saves into a zoomable visual index, built with Claude and released as a free Claude plugin. Claude looks at each saved image, suggests categories, and tags it with 37 visual traits. Tap an image and its look-alikes gather around it: same light, same material, same mood. It also sorts by subject, colour and what is in the picture.</p>
     <p class="note"><b>Look for:</b> a feed you produce without noticing (what you save) becomes a dataset you can see. <b>The catch:</b> Instagram's official export gives only links to your saves, not the images, and the creator hasn't said how the plugin collects them (most likely by reading your logged-in Saved page). For the project, use images you already have: your own posts, camera roll or Pinterest boards. The method is to download them, embed them with CLIP, lay them out with UMAP and draw them in p5.js. The export's list of who you saved and when is a dataset too.</p>
+  </section>
+  <section class="reel has-embed">
+    <div class="embed"><iframe src="https://www.instagram.com/p/DeZzW4HK31a/embed/" title="25 years of Processing, pulled live from Are.na" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
+    <p class="kicker">A community feed, drawn</p>
+    <div class="reel-head"><h3>25 years of Processing, pulled live from Are.na</h3><span class="src">Qianqian Ye (@44ian) · <a href="https://www.instagram.com/p/DeZzW4HK31a/" target="_blank" rel="noopener">Instagram reel</a> · Oct 2026</span></div>
+    <p>A community showcase for Processing's 25th birthday, made with p5.js and the Are.na API. It fetches the thumbnails from two open Are.na channels, "Powered by Processing Java" and "Powered by p5.js," where anyone can add work made over the past 25 years, and wraps them around a huge rotating cube projected on a wall. Anyone who adds a block changes the piece. Qianqian Ye is Director of Creative Technology at the Processing Foundation and was the p5.js lead; she also coded the kinetic-text wall under Remix.</p>
+    <div class="tiles"><div class="tile live"><div class="frame"><iframe src="https://qianqian-ye.com" title="qianqian-ye.com, live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><a class="cover" href="https://qianqian-ye.com" target="_blank" rel="noopener" aria-label="Open qianqian-ye.com"></a></div><div class="t-body"><a href="https://qianqian-ye.com" target="_blank" rel="noopener">qianqian-ye.com</a><span>Qianqian Ye's site: art, design and creative technology.</span></div></div></div>
+    <p class="note"><b>Look for:</b> a live feed you don't control. The data is whatever people add to a shared channel, fetched from an API every time the sketch runs. Are.na's API is free and works from p5.js, so this is a feed you could use for your own project.</p>
   </section>
   </section>
 
@@ -221,15 +228,16 @@
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DfzA7J3jlFN/embed/" title="Calculating Empires wins Lumen Gold" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Weeks 05–09</p>
-    <div class="reel-head"><h3>Calculating Empires wins Lumen Gold</h3><span class="src"><a href="https://www.instagram.com/p/DfzA7J3jlFN/">Instagram</a></span></div>
+    <div class="reel-head"><h3>Calculating Empires wins Lumen Gold</h3><span class="src"><a href="https://www.instagram.com/p/DfzA7J3jlFN/" target="_blank" rel="noopener">Instagram</a></span></div>
     <p>Lumen Prize (@lumen_prize), Nov 2026. Kate Crawford and Vladan Joler's <i>Calculating Empires: A Genealogy of Power and Technology Since 1500</i>, shown at Kunstsilo, won a 2026 Gold Award. A huge installation and website mapping five centuries of how empires used communication and computation to classify people, with today's AI at the end of that line. Already in the README's extra readings.</p>
     <p class="note"><b>Look for:</b> A data project at the scale of a room. Notice how the form (a huge timeline you walk along) makes an argument about power.</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DgmGbXGsgrd/embed/" title="Old phones as one big screen" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Devices as material</p>
-    <div class="reel-head"><h3>Old phones as one big screen</h3><span class="src">Moon Harvey (@moonharvey) · <a href="https://www.instagram.com/reel/DgmGbXGsgrd/">Instagram reel</a> · <a href="https://jyjt.video">jyjt.video</a></span></div>
+    <div class="reel-head"><h3>Old phones as one big screen</h3><span class="src">Moon Harvey (@moonharvey) · <a href="https://www.instagram.com/reel/DgmGbXGsgrd/" target="_blank" rel="noopener">Instagram reel</a> · <a href="https://jyjt.video" target="_blank" rel="noopener">jyjt.video</a></span></div>
     <p>JYJT, a free tool that turns a pile of old phones and tablets into one big screen: each device shows a ChArUco marker so a camera can work out where it sits, then the image is split across all of them. It builds on the Junkyard Jumbotron by Rick Borovoy and Brian Knep at the MIT Media Lab (2011). Some of the art is by @44ian.</p>
+    <div class="tiles"><div class="tile live"><div class="frame"><iframe src="https://jyjt.video" title="jyjt.video, live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><a class="cover" href="https://jyjt.video" target="_blank" rel="noopener" aria-label="Open jyjt.video"></a></div><div class="t-body"><a href="https://jyjt.video" target="_blank" rel="noopener">jyjt.video</a><span>The free tool: open it on each phone to join the screen.</span></div></div></div>
     <p class="note"><b>Look for:</b> A screen made from discarded hardware, arranged by hand on a table. What dataset would you show on a display built from the devices that produced it?</p>
   </section>
   </section>
@@ -240,28 +248,29 @@
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/Df4dScyshbU/embed/" title="Datasets you can fly through" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">A collection as a space</p>
-    <div class="reel-head"><h3>Datasets you can fly through</h3><span class="src">Evgeniy Afonin (@netzzy) · <a href="https://www.instagram.com/netzzy/reels/">Instagram reels</a> · <a href="https://afonin.media">afonin.media</a></span></div>
-    <p>A media artist who builds real-time 3D views of whole collections. <a href="https://www.instagram.com/reel/Df4dScyshbU/">Ten film reels</a>: 39,529 movie posters from 1874 to 2020, one reel per genre, wound in release order, with the oldest film at the core (TMDB/IMDb data from Kaggle, made in TouchDesigner). 12,280 banned books shelved by country. 38,230 pictures from a 2020–21 Iran-linked influence operation on Twitter, grouped by language and topic. Virus strains as clusters of mirrored spheres. Each piece in a collection becomes a tile, and the layout is the argument. His feed also includes <i>Parametric Deep</i>, dancers traced in light, and an "archaeology museum of the indeterminate future" made with Curiosity Media Lab students.</p>
+    <div class="reel-head"><h3>Datasets you can fly through</h3><span class="src">Evgeniy Afonin (@netzzy) · <a href="https://www.instagram.com/netzzy/reels/" target="_blank" rel="noopener">Instagram reels</a> · <a href="https://afonin.media" target="_blank" rel="noopener">afonin.media</a></span></div>
+    <p>A media artist who builds real-time 3D views of whole collections. <a href="https://www.instagram.com/reel/Df4dScyshbU/" target="_blank" rel="noopener">Ten film reels</a>: 39,529 movie posters from 1874 to 2020, one reel per genre, wound in release order, with the oldest film at the core (TMDB/IMDb data from Kaggle, made in TouchDesigner). 12,280 banned books shelved by country. 38,230 pictures from a 2020–21 Iran-linked influence operation on Twitter, grouped by language and topic. Virus strains as clusters of mirrored spheres. Each piece in a collection becomes a tile, and the layout is the argument. His feed also includes <i>Parametric Deep</i>, dancers traced in light, and an "archaeology museum of the indeterminate future" made with Curiosity Media Lab students.</p>
+    <div class="tiles"><div class="tile live"><div class="frame"><iframe src="https://afonin.media" title="afonin.media, live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><a class="cover" href="https://afonin.media" target="_blank" rel="noopener" aria-label="Open afonin.media"></a></div><div class="t-body"><a href="https://afonin.media" target="_blank" rel="noopener">afonin.media</a><span>Evgeniy Afonin's portfolio of data pieces.</span></div></div></div>
     <p class="note"><b>Look for:</b> each piece takes a whole collection, turns every item into a tile, and lets the layout make the argument (genre, country, language, year). That is the Living Archive brief: a new dataset, made visible.</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/Df5T5Cxsau3/embed/" title="A match cut, found by a model" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Week 09</p>
-    <div class="reel-head"><h3>A match cut, found by a model</h3><span class="src"><a href="https://www.instagram.com/reel/Df5T5Cxsau3/">Instagram</a></span></div>
+    <div class="reel-head"><h3>A match cut, found by a model</h3><span class="src"><a href="https://www.instagram.com/reel/Df5T5Cxsau3/" target="_blank" rel="noopener">Instagram</a></span></div>
     <p>Ben Kaluza (@benkaluza), Nov 2026. He asks Claude to find pairs of images in an image library that share a shape, then cuts them together. A model comparing a collection makes a new dataset of pairs.</p>
     <p class="note"><b>Look for:</b> A model compares a collection and makes a new dataset: pairs of images and the shape they share. Try it on a museum collection.</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DfyRFHkn78R/embed/" title="Measuring the Cosmos" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Weeks 09–13</p>
-    <div class="reel-head"><h3>Measuring the Cosmos</h3><span class="src"><a href="https://www.instagram.com/p/DfyRFHkn78R/">Instagram</a></span></div>
+    <div class="reel-head"><h3>Measuring the Cosmos</h3><span class="src"><a href="https://www.instagram.com/p/DfyRFHkn78R/" target="_blank" rel="noopener">Instagram</a></span></div>
     <p>Harvard FAS CAMLab (@harvardcamlab), exhibition at CAMLab Cave, Nov 20–21, 2026: "From Mandala to the Latent Space." Seven artists work with glass plates from the Harvard Plate Stacks, satellite and orbital data, and AI image generation, plus a live electronic performance. Artists: Amélie Bouvier, Zhanyi Chen, Rohini Devasher, Behnaz Farahi, Maria Takeuchi, Jiayue Cecilia Wu, Yufeng Zhao.</p>
     <p class="note"><b>Look for:</b> An old scientific archive (glass plates of the night sky) read next to new machines. What would a model see in those plates that people didn't?</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DgiqHsqJx1z/embed/" title="Filming the show on a Chromebook" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Who keeps the record</p>
-    <div class="reel-head"><h3>Filming the show on a Chromebook</h3><span class="src">The FADER (@thefader) · <a href="https://www.instagram.com/reel/DgiqHsqJx1z/">Instagram reel</a> · Dec 2026</span></div>
+    <div class="reel-head"><h3>Filming the show on a Chromebook</h3><span class="src">The FADER (@thefader) · <a href="https://www.instagram.com/reel/DgiqHsqJx1z/" target="_blank" rel="noopener">Instagram reel</a> · Dec 2026</span></div>
     <p>At underground shows in New York (esdeekid, 2hollis, MoMA PS1's School Nite), fans are holding up laptops instead of phones to record the whole set. FADER producer Hajin Yoo tracks down Mikey (@12bvd), known for filming concerts on his Chromebook, and a group of students who do the same.</p>
     <p class="note"><b>Look for:</b> A scene being archived by the people in it, on whatever device they have. Whose recordings become the record of a scene, and what would a model find if it watched all of them?</p>
   </section>
@@ -273,42 +282,42 @@
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/Dej-Loft4y-/embed/" title="CAPTURE/RESEMBLE" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Weeks 12–16</p>
-    <div class="reel-head"><h3>CAPTURE/RESEMBLE</h3><span class="src"><a href="https://www.instagram.com/reel/Dej-Loft4y-/">Instagram</a></span></div>
+    <div class="reel-head"><h3>CAPTURE/RESEMBLE</h3><span class="src"><a href="https://www.instagram.com/reel/Dej-Loft4y-/" target="_blank" rel="noopener">Instagram</a></span></div>
     <p>Andreas Lutz's installation at Himmel Unter Berlin, filmed by @riqueinglez.art. Cameras and robotic rings of light move only when someone stands in front of them: surveillance, data collection and machine learning that "feed on human interaction." People give up their data to play with it, which is the point.</p>
     <p class="note"><b>Look for:</b> The piece only works if people give it their data. Ask what your experience takes from the people who use it, and what it gives back.</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DgKxED2lzWu/embed/" title="Every Thing Computer" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Weeks 12–16</p>
-    <div class="reel-head"><h3>Every Thing Computer</h3><span class="src"><a href="https://www.instagram.com/p/DgKxED2lzWu/">Instagram</a></span></div>
+    <div class="reel-head"><h3>Every Thing Computer</h3><span class="src"><a href="https://www.instagram.com/p/DgKxED2lzWu/" target="_blank" rel="noopener">Instagram</a></span></div>
     <p>Fast Company (@fastcompany), Nov 2026, photos by Alexa Trevino. A group show of "playful computing" at TIAT (The Intersection of Art and Technology) in San Francisco: creative technologists making odd, joyful devices that give people more say over their technology. Slide 7 is the "Tallygotchi," a virtual pet worn as a handbag.</p>
     <p class="note"><b>Look for:</b> Devices made for joy and agency rather than attention. What would your data experience be if it weren't an app?</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DfzUpqfkRnc/embed/" title="In the Ether: The Rise of Sanctuary Technologies" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Weeks 12–16</p>
-    <div class="reel-head"><h3>In the Ether: The Rise of Sanctuary Technologies</h3><span class="src"><a href="https://www.instagram.com/p/DfzUpqfkRnc/">Instagram</a></span></div>
+    <div class="reel-head"><h3>In the Ether: The Rise of Sanctuary Technologies</h3><span class="src"><a href="https://www.instagram.com/p/DfzUpqfkRnc/" target="_blank" rel="noopener">Instagram</a></span></div>
     <p>50/50 Collective (@5050collective.xyz) at ArtScience Museum, Singapore, until 6 Dec 2026. An exhibition on "sanctuary technologies," tech meant to protect people and build trust, care and agency, with a free Make Your Own Chip workshop. Pairs with Every Thing Computer.</p>
     <p class="note"><b>Look for:</b> Technology designed to protect people. A counterpoint to CAPTURE/RESEMBLE: pair them in a crit.</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/Df7HCySvIjm/embed/" title="How an LLM picks its next word" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Week 13</p>
-    <div class="reel-head"><h3>How an LLM picks its next word</h3><span class="src"><a href="https://www.instagram.com/reel/Df7HCySvIjm/">Instagram</a></span></div>
+    <div class="reel-head"><h3>How an LLM picks its next word</h3><span class="src"><a href="https://www.instagram.com/reel/Df7HCySvIjm/" target="_blank" rel="noopener">Instagram</a></span></div>
     <p>Deepak Jose (@datasciencebrain), Nov 2026. GPT-2 finishes "I cut the apple with a ___": the sentence becomes token IDs, then probabilities (knife 16%, fork 14%), then temperature. Notes are in the Week 13 folder.</p>
     <p class="note"><b>Look for:</b> Before you prototype with an LLM, know what it does: it picks one token at a time from a list of probabilities. Temperature is a setting you can design with.</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/Dca2ZTAsXnX/embed/" title="An expanded way to make meaning" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Week 13</p>
-    <div class="reel-head"><h3>An expanded way to make meaning</h3><span class="src"><a href="https://www.instagram.com/reel/Dca2ZTAsXnX/">Instagram</a></span></div>
+    <div class="reel-head"><h3>An expanded way to make meaning</h3><span class="src"><a href="https://www.instagram.com/reel/Dca2ZTAsXnX/" target="_blank" rel="noopener">Instagram</a></span></div>
     <p>@eleolen. A talk to camera: she isn't telling people to use generative AI, she's asking them to think harder about meaning in a world of AI-made information. She draws on Jason Silva's essay "Everything Is Relations," about latent space as a new literacy. A good opener for the Chiang reading.</p>
     <p class="note"><b>Look for:</b> A short provocation to pair with Chiang, "ChatGPT Is a Blurry JPEG of the Web."</p>
   </section>
   <section class="reel has-embed">
     <div class="embed"><iframe src="https://www.instagram.com/p/DgLBMO5AEey/embed/" title="Making personal tech fun again" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
     <p class="kicker">Weeks 12–16</p>
-    <div class="reel-head"><h3>Making personal tech fun again</h3><span class="src">Collective Culture Club (@collectivecultureclub) · <a href="https://www.instagram.com/reel/DgLBMO5AEey/">Instagram reel</a> · Nov 2026</span></div>
+    <div class="reel-head"><h3>Making personal tech fun again</h3><span class="src">Collective Culture Club (@collectivecultureclub) · <a href="https://www.instagram.com/reel/DgLBMO5AEey/" target="_blank" rel="noopener">Instagram reel</a> · Nov 2026</span></div>
     <p>A trend report: NFC-chipped gel nails, hair clips that keep voice diaries, homemade "Jarvis" assistants. Creators are leaving sleek Silicon Valley minimalism behind and making technology personal and playful. Pairs with Every Thing Computer.</p>
     <p class="note"><b>Look for:</b> Technology you wear and decorate. What would your data experience look like as an object someone wants to put on?</p>
   </section>
@@ -316,5 +325,10 @@
 
   <p class="foot">Descriptions come from watching each post. Sites and posts change; if a link is down, the embed may still show it.</p>
 </main>
+<script>
+  // shrink each live site to fit its card
+  function fitFrames(){ document.querySelectorAll('.frame').forEach(f => { f.querySelector('iframe').style.transform = 'scale(' + (f.clientWidth / 1280) + ')'; }); }
+  addEventListener('DOMContentLoaded', fitFrames); addEventListener('resize', fitFrames);
+</script>
 </body>
 </html>
